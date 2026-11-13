@@ -1,0 +1,49 @@
+CREATE DATABASE donacion;
+USE donacion;
+
+CREATE TABLE hogar (
+    id_hogar int primary key,
+    nombre_del_representante varchar (100),
+    identificacion varchar(20),
+    numero_de_integrantes int,
+    fecha_del_rejistro date,
+    id_direcion int
+);
+
+CREATE TABLE direcion (
+    id_direcion int primary key,
+    direcion varchar (100),
+    tipo_ubicacion varchar(50)
+);
+
+CREATE TABLE reporte_de_necesidad (
+    id_reporte int primary key,
+    id_hogar int,
+    contidad_entregada int,
+    urgencia varchar(50),
+    fecha date 
+);
+
+CREATE TABLE entrega (
+    id_entrega int primary key,
+    id_hogar int,
+    id_movimiento int,
+    fecha_entrega date,
+    fecha_rejistra date
+);
+
+CREATE TABLE movimieto_inventario (
+    id_movimiento_inventario int primary key
+    id_tipo_donacion int,
+    cantidad int,
+    entrada_salida_donacion varchar (20)
+    fecha_movimiento date
+);
+
+CREATE TABLE donacion (
+    id_donacion int primary key
+    fecha_donacion int,
+    tipo_donacion varchar (50),
+    nombre_donate varchar (100)
+);
+
